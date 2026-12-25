@@ -1,0 +1,32 @@
+libROM v1.0 -- Official Binary Freeware License
+Copyright (c) 2026 libROM Project. All Rights Reserved.
+
+1. GRANT OF PERSONAL USE LICENSE
+   Permission is granted to download, install, and use the unmodified
+   compiled binaries of libROM (librom.skprx, librom_ui.suprx, and
+   libROM_Manager.vpk) free of charge for personal, non-commercial use
+   on PlayStation Vita / PlayStation TV hardware.
+
+2. RESTRICTIONS
+   You may NOT, without prior written permission from the author:
+   (a) Modify, patch, hex-edit, rebrand, rename, or create derivative
+       works from any libROM binary, LiveArea asset, or package.
+   (b) Decompile, disassemble, or reverse-engineer the binaries for the
+       purpose of republishing, repackaging, or claiming authorship.
+   (c) Redistribute, mirror, bundle, or re-host libROM binaries inside
+       third-party packs, auto-installers, app stores, or commercial
+       products. Always link users directly to the official release page
+       and official SHA-256 checksums.
+   (d) Sell, rent, or monetize libROM or any portion of its assets.
+
+3. INTEGRITY VERIFICATION
+   Official libROM releases are distributed strictly alongside published
+   SHA-256 checksums (SHA256SUMS.txt). Any binary whose SHA-256 hash does
+   not match the official release manifest is unauthorized and unsupported.
+
+4. DISCLAIMER OF WARRANTY
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, SAVE
+   DATA LOSS, OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.
