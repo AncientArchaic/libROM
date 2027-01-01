@@ -1,6 +1,7 @@
 # libROM — PS Vita Native Cheat Engine, Memory Workbench & Sanctuary Suite (`v1.0.2`)
 
-> **Latest Release: [`v1.0.2`](../../releases/latest)** — **[Download Latest Release](../../releases/latest)** | **[Release Notes (`v1.0.2`)](release/RELEASE_NOTES_v1.0.2.md)** | **[Complete User Manual](release/LIBROM_USER_MANUAL.txt)**
+> **Latest Release: [`v1.0.2`](../../releases/latest)** — **[Download & Release Notes (`v1.0.2`)](../../releases/latest)** | **[Complete User Manual](LIBROM_USER_MANUAL.txt)** | **[Feedback & Discussions](../../discussions)**
+
 
 **libROM** is a native 60 FPS PlayStation Vita in-game cheat engine & memory workbench (`librom.skprx` + `librom_ui.suprx`) paired with an all-in-one self-installing companion manager (**`libROM_Manager.vpk`**).
 
