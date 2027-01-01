@@ -1,88 +1,109 @@
 ================================================================================
-  libROM v1.0 -- COMPLETE USER MANUAL & HANDS-ON TUTORIAL GUIDE
+  libROM v1.0.2 -- COMPLETE USER MANUAL & HANDS-ON TUTORIAL GUIDE
   Native 60 FPS PlayStation Vita Cheat Engine, Memory Workbench & Sanctuary
 ================================================================================
 
-Welcome to the official in-depth guide for libROM v1.0!
+Welcome to the complete guide for libROM v1.0.2!
 Whether this is your very first time using a PlayStation Vita cheat engine or
-you are an experienced reverse-engineer hunting multi-level pointers and ARMv7
-instructions, this manual walks you through EVERY tab, button, workflow, and
-safety system inside both the in-game libROM overlay and the offline Sanctuary
-companion app.
+you are an experienced tinkerer hunting multi-level pointers and ARMv7 opcodes,
+this manual walks you through every tab, tool, customization option, and safety
+system inside both the in-game libROM overlay and the all-in-one Sanctuary app.
 
 TABLE OF CONTENTS
-  1. Quick Start & First-Time Setup
+  1. Quick Start & All-in-One Sanctuary Installation
   2. Full Pro Mode vs. libROM Lite Mode
   3. Understanding PS Vita Game Memory (Plain-English Primer)
   4. Tab I:   I. CODEX        (Cheat Manager, Modes, Time-Machine & Waypoints)
-  5. Tab II:  II. SEARCH      (Step-by-Step Cheat Finding & Pointer Workflows)
-  6. Tab III: III. ANALYZER   (Live Radar, Struct Inspector & Sparkline Scope)
-  7. Tab IV:  IV. HEX VIEW    (Direct Memory Editing, ARM Workbench & AoB)
+  5. Tab II:  II. SEARCH      (ARM Core-2 4KB Search Engine & Pointer Tutorials)
+  6. Tab III: III. ANALYZER   (Core-2 Radar, Struct Inspector, Scope & Modules)
+  7. Tab IV:  IV. HEX VIEW    (Pattern Find, Pointer Follow, Module Tags & ARM)
   8. Tab V:   V. LIBRARY      (Built-In Pocket Handbook & Instruction Reference)
-  9. Tab VI:  VI. SETTINGS    (15 Layouts, Themes, HUD Pills, OC, ROM-BOT, Cursor)
- 10. libROM Sanctuary VPK     (Offline Databases, .PSV Converter, Gallery, 3D Orrery)
- 11. Controls Reference & Hotkeys
- 12. Safety Systems, File Paths & Troubleshooting FAQ
+  9. Tab VI:  VI. SETTINGS    (16 Layouts, 100 FX, OLED Text, HUDs & ROM-BOT)
+ 10. Live Gameplay Telemetry HUDs & Floating ROM-BOT Assistant
+ 11. Backdrop FX & Rain/Wave Accent Palette Compatibility Guide (All 100 FX)
+ 12. Apps, VPKs & Plugins libROM Skips or Protects (Safety & Compatibility)
+ 13. libROM Sanctuary VPK     (Verification Gate, .PSV Converter, 3D Orrery)
+ 14. Controls Reference & Hotkeys
+ 15. File Paths, Sleep/Resume Protection & Troubleshooting FAQ
 
 
 ================================================================================
-  1. QUICK START & FIRST-TIME SETUP
+  1. QUICK START & ALL-IN-ONE SANCTUARY INSTALLATION
 ================================================================================
 
-1. Copy BOTH plugin files from ur0_tai/ to your Vita's ur0:tai/ folder:
-     ur0:tai/librom.skprx
-     ur0:tai/librom_ui.suprx
-   (Make sure you do not have a duplicate ux0:tai/ folder causing double loads.)
+libROM v1.0.2 ships as an all-in-one VPK (libROM_Manager.vpk) that bundles both
+plugins (librom.skprx + librom_ui.suprx) and installs, verifies, and updates
+your Vita setup automatically.
 
-2. Add these lines to ur0:tai/config.txt:
-     *KERNEL
-     ur0:tai/librom.skprx
+  RECOMMENDED (1-TAP INSTALL VIA SANCTUARY VPK):
+    1. Install libROM_Manager.vpk via VitaShell.
+       (If upgrading from an older version, delete any older Sanctuary bubble
+       first -- your ux0:data/libROM/ cheats and settings are never touched.)
+    2. Open "libROM Sanctuary Manager" from your Vita LiveArea.
+    3. On first boot (or whenever an update or config issue is spotted),
+       Sanctuary opens the SYSTEM VERIFICATION & INSTALLER GATE automatically:
+         - Compares ur0:tai/librom.skprx & ur0:tai/librom_ui.suprx byte-for-byte
+           against the bundled v1.0.2 plugins (CURRENT / OUTDATED / MISSING).
+         - Checks ur0:tai/config.txt safely (never double-writes entries).
+         - Warns if a duplicate ux0:tai/config.txt is overriding ur0:tai/.
+         - Detects other live cheat plugins and offers a safe 2-tap disabler
+           that comments them out with "# [libROM-disabled] " after creating a
+           backup (ur0:tai/config.txt.librom.bak).
+         - Includes a built-in read-only [R: VIEW CFG] viewer and 2-tap backup
+           restore.
+    4. Tap [X: INSTALL / REPAIR] to install both plugins, create all needed
+       ux0:data/libROM/ folders, and update ur0:tai/config.txt cleanly.
+    5. Tap [TRI: REBOOT PS VITA] (2-tap confirmation) to cold-reboot so
+       *KERNEL loads the new librom.skprx cleanly.
+    6. Once all checks are green, Sanctuary automatically skips the gate on
+       future launches. (You can reopen it anytime in Tab V -> SYSTEM VERIFY.)
 
-     *ALL
-     ur0:tai/librom_ui.suprx
-   NOTE: libROM automatically unloads itself in SceShell, LiveArea, Settings,
-   VitaShell, and Sanctuary. It ONLY stays active inside games and homebrews!
+  MANUAL INSTALL (OPTIONAL -- FROM STANDALONE ZIP):
+    1. Copy ur0_tai/librom.skprx and ur0_tai/librom_ui.suprx to ur0:tai/.
+    2. Ensure ur0:tai/config.txt contains:
+         *KERNEL
+         ur0:tai/librom.skprx
 
-3. Install libROM_Manager.vpk via VitaShell (if upgrading, delete any older
-   Sanctuary bubble first -- your ux0:data/libROM/ data is untouched).
+         *ALL
+         ur0:tai/librom_ui.suprx
+    3. Cold-reboot your PS Vita.
 
-4. Reboot your Vita once so *KERNEL loads librom.skprx cleanly.
-
-5. Launch any retail Vita game or homebrew and press:
-     L + R + START   -> Opens and closes the libROM overlay!
+  UNIVERSAL FIRMWARE SUPPORT (FW 3.60 - 3.74):
+    - Works across FW 3.60, 3.65 Enso, 3.68, 3.73, and 3.74.
+    - Launch any retail PS Vita game or native Vita homebrew and press:
+        L + R + START   -> Opens and closes the libROM overlay!
 
 
 ================================================================================
   2. FULL PRO MODE vs. libROM LITE MODE
 ================================================================================
 
-libROM is built for TWO kinds of players and lets you switch anytime in 1 tap:
+libROM adapts to both everyday players and advanced tinkerers in 1 tap:
 
   [LIBROM LITE MODE] -- Clean, Clutter-Free Everyday Mode
-    - Shows ONLY 3 clean tabs: CODEX, SEARCH, and SETTINGS.
-    - Hides advanced reverse-engineering tabs (Analyzer, Hex View, Library) and
-      strips complex extra buttons out of Codex, Search, and Settings.
-    - Perfect if you just want to enable/disable cheats, run quick value
-      searches, create/delete simple cheats, and customize themes/layouts.
+    - Shows only 3 clean tabs: CODEX, SEARCH, and SETTINGS.
+    - Hides advanced tabs (Analyzer, Hex View, Library) and trims extra buttons
+      from Codex, Search, and Settings.
+    - Great if you just want to toggle cheats, run quick value searches, and
+      customize themes and layouts.
 
-  [FULL PRO MODE] -- Complete 6-Tab Reverse-Engineering Suite (Default)
+  [FULL PRO MODE] -- Complete 6-Tab Memory Workbench (Default)
     - Unlocks all 6 tabs: CODEX, SEARCH, ANALYZER, HEX VIEW, LIBRARY, SETTINGS.
-    - Full access to Time-Machine flag isolator, Waypoint Book, 3D XYZ Finder,
-      Auto-Pointer Scanner, Live Radar, Struct Inspector, Sparkline Scope,
-      ARMv7 Workbench, AoB Wildcard Scanner, and Manual Overclocking.
+    - Full access to Time-Machine, Waypoint Book, 3D XYZ Finder, Auto-Pointer
+      Scanner, Core-2 Live Radar, Struct Inspector, Sparkline Scope, Module
+      Reader, Hex Pattern Find & Pointer Follow, ARM Workbench, AoB Scanner,
+      and Manual Overclocking.
 
   HOW TO TOGGLE LITE MODE:
-    - In-Game:   VI. SETTINGS -> Section I -> LIBROM LITE MODE (ON/OFF)
-    - Sanctuary: V. SETTINGS  -> Row #1    -> LIBROM LITE MODE (ON/OFF)
-    (Saved inside your game's .romdb and optionally inside global.cfg!)
+    - In-Game:   VI. SETTINGS -> Section I (top option) -> LIBROM LITE MODE
+    - Sanctuary: V. SETTINGS  -> LIBROM LITE MODE (right below the installer rows)
 
 
 ================================================================================
   3. UNDERSTANDING PS VITA GAME MEMORY (PLAIN-ENGLISH PRIMER)
 ================================================================================
 
-Every PS Vita game splits its memory into three main neighborhoods. Knowing
-these three names makes everything in libROM click immediately:
+Every PS Vita game splits its memory into three main areas:
 
   1. SEG0 (.text / RX CODE) -- Usually starts around 0x81000000
      - Holds the game's executable instructions (the rules of the game, like
@@ -92,13 +113,13 @@ these three names makes everything in libROM click immediately:
   2. SEG1 (.data / RW STATIC DATA) -- Right after SEG0
      - Holds fixed global variables and permanent "anchor pointers".
      - Addresses in SEG1 stay at the exact same relative offset every time you
-       boot the game! This is why permanent Pointer Cheats start in SEG1.
+       boot the game. Permanent Pointer Cheats usually start in SEG1.
 
   3. HEAP (Dynamic RW RAM) -- Everything allocated above SEG1 (up to 0xB0000000)
      - Holds changing objects created while playing: player HP, inventory,
        enemies, coordinates, and homebrew/port allocations.
      - Heap addresses can shift when you change maps or reboot -- which is what
-       libROM's Auto-Pointer Scanner solves!
+       libROM's Auto-Pointer Scanner and Hex *FOLLOW Pointer Builder solve.
 
   COMMON DATA TYPES IN GAMES:
     - U8  (1 byte,  0 .. 255)            : Small counts, items, flags, lives
@@ -113,7 +134,9 @@ these three names makes everything in libROM click immediately:
   4. TAB I: I. CODEX -- YOUR CHEAT MANAGER & UTILITY HUB
 ================================================================================
 
-I. CODEX is where all cheats for the currently running game live.
+I. CODEX is where all cheats for your running game live. Retail PS Vita games
+and homebrews automatically display their real game title, serial ID, and region
+in the header.
 
   TOP ACTION BAR (Full Mode):
     - [+CHEAT]       : Creates a new cheat entry and opens the Cheat Editor.
@@ -121,174 +144,196 @@ I. CODEX is where all cheats for the currently running game live.
     - [SELECT / DEL] : Multi-select mode to check & delete several cheats at once.
     - [TRASH(N)]     : Safe Recycle Bin! Deleted cheats land here first so you can
                        [RESTORE] them or permanently [PURGE] them.
-    - [T-MACH]       : Safe Targeted 4 KB RAM Time-Machine & 1-Bit Flag Isolator.
-    - [OPTIONS]      : Opens the Codex Options menu (also press SELECT).
+    - [T-MACH]       : Targeted 4 KB RAM Time-Machine & 1-Bit Flag Isolator.
+    - [OPTIONS]      : Opens Codex Options (also press SELECT), including
+                       "Remove all pinned cheats" and Waypoint / Teleport Book.
 
   CHEAT ROW CONTROLS:
     - [X] or Tap Row    : Toggle cheat ON/OFF (auto-arms Watchdog safety).
     - [SQUARE] or [EDT] : Open the 3-Zone Cheat Line Editor.
     - [TRIANGLE]        : Pin/Unpin cheat as a mini Gameplay HUD tag.
-    - [HOLD O] or [X]   : Safe delete (sends cheat to Trash Bin).
+    - [HOLD O]          : Safe delete (sends cheat to Trash Bin).
 
-  INSIDE THE CHEAT LINE EDITOR (Modal 1):
-    - Use [L / R] to move between 3 zones: LINES, FIELDS, and the 4x4 KEYPAD.
+  INSIDE THE CHEAT LINE EDITOR:
+    - Use [L / R] to switch between 3 zones: LINES, FIELDS, and the 4x4 KEYPAD.
     - Supports 3 cheat types:
         1. DIRECT      : Writes directly to a fixed RAM address.
         2. PTR L1..L4  : Follows 1-to-4-level SEG1-relative or module pointers.
         3. RAW $CODE   : Full multi-line raw opcode format ($0200, $3201, $4200,
                          $7203, $C button triggers) with plain-English live
-                         tooltips explaining what each line does!
+                         tooltips explaining each line.
     - 5 Write Modes per line:
         * LOCK  : Keeps writing your value every frame (classic infinite stat).
         * ONCE  : Writes the value one time when enabled, then stops.
-        * MIN   : Floor lock -- only writes if the game value drops BELOW yours
-                  (lets your stat still grow naturally above your minimum!).
+        * MIN   : Floor lock -- only writes if the game value drops BELOW yours.
         * STEP+ : Adds your value gently while active.
         * STEP- : Subtracts your value gently while active.
-    - [+AUTO-PTR] button converts a static cheat into a permanent pointer cheat.
-    - [DEC <-> HEX] (Triangle) switches keypad input between Decimal & Hex, plus
-      a 1-tap [FLT] key to convert a decimal number into IEEE-754 Float hex!
+    - [+AUTO-PTR] converts a static cheat into a permanent pointer cheat.
+    - [DEC <-> HEX] switches keypad input between Decimal & Hex, plus a 1-tap
+      [FLT] key to convert a decimal number into IEEE-754 Float hex.
 
   TUTORIAL -- USING THE 4 KB RAM TIME-MACHINE (T-MACH):
-    Great for finding hidden 1-bit unlock flags (chests, doors, double-jump):
+    Great for finding hidden 1-bit unlock flags (chests, doors, abilities):
     1. Aim T-MACH at a Heap or Hex address ([AIM: HEX ADDR] or [AIM: HEAP +0]).
-    2. Tap [1. SNAP 4KB (X)] right BEFORE triggering an event in-game.
-    3. Trigger the event (open a chest, equip an ability, toggle a switch).
-    4. Tap [3. FLAGS (TRI)] with [1-BIT:ON] to list ONLY exact single-bit flips!
-    5. Tap [FLIP] to test toggling a single bit live, [+CDX] to save it to
-       Codex, or [2. REWIND (SQ)] to restore only the bytes that changed.
+    2. Tap [1. SNAP 4KB] right BEFORE triggering an event in-game.
+    3. Trigger the event (open a chest, equip an ability, flip a switch).
+    4. Tap [3. FLAGS] with [1-BIT:ON] to list ONLY exact single-bit flips.
+    5. Tap [FLIP] to test toggling a bit live, [+CDX] to save it to Codex, or
+       [2. REWIND] to restore only the bytes that changed.
 
   TUTORIAL -- USING THE WAYPOINT / TELEPORT BOOK (CODEX -> OPTIONS -> #5):
-    1. First discover your player's X-coordinate Float address (via II. SEARCH
-       or III. ANALYZER) and jump to it in IV. HEX VIEW (or save it in Codex).
+    1. Find your player's X-coordinate Float address (via II. SEARCH or
+       III. ANALYZER) and jump to it in IV. HEX VIEW (or save it in Codex).
     2. Open Codex -> [OPTIONS] -> [5. WAYPOINT / TELEPORT BOOK].
     3. Tap [BIND HEX] or [BIND SELECTED CODEX ADDR] to link your live XYZ.
     4. Walk anywhere in-game, open the book, and tap [SAVE SPOT] on slots W1..W6.
-    5. Tap [WARP (X)] anytime to teleport back -- or use [+Y +2.0 / +5.0] to
-       hop up ledges! If you ever warp into a wall, press [TRIANGLE] (UNDO WARP)
-       to snap right back to your exact previous position.
+    5. Tap [WARP] anytime to teleport back -- or use [+Y +2.0 / +5.0] to hop up
+       ledges. Press [TRIANGLE] (UNDO WARP) to snap back if you clip into a wall.
 
 
 ================================================================================
-  5. TAB II: II. SEARCH -- STEP-BY-STEP CHEAT FINDING TUTORIALS
+  5. TAB II: II. SEARCH -- ARM CORE-2 4KB SEARCH ENGINE & TUTORIALS
 ================================================================================
 
-II. SEARCH scans all readable game RAM asynchronously on a background thread
-so your Vita stays responsive.
+The Search Engine (both Tab II. SEARCH and the Gameplay Mini-Search HUD) runs
+off-core on dedicated ARM Core 2 using fast 4 KB page-aligned reads and
+automatically skips protected 3rd-party plugins so you only get real game hits.
+
+  NEW IN v1.0.2:
+    - Color-Coded Module Source Badges on Search Results & Struct Siblings:
+      Each search result can display a compact color-coded badge showing exactly
+      which module or memory area it came from (EBOOT S1, EBOOT S0, SUPRX S1,
+      HEAP, RAM). Toggle on/off anytime in VI. SETTINGS -> Tab Settings.
+    - Focused Search -> Hex Spotlight: Tap any search hit (including Text hits!)
+      to jump to IV. HEX VIEW with ONLY that exact address glowing in a special
+      electric spotlight color (automatically clears when you leave Hex View).
+    - Auto-PTR Session Close: Cleanly close an active Auto-PTR session anytime
+      so it never gets in the way of fresh searches.
 
   TUTORIAL A -- FINDING A KNOWN NUMBER (COINS, AMMO, HP, SCORE):
-    1. Look at your current value in-game (example: 150 Gold).
+    1. Check your current value in-game (example: 150 Gold).
     2. Open II. SEARCH. Tap the top-left Value box and type 150.
     3. Pick Data Type (U32 works for most stats; try U16/U8 or OMNI if unsure)
        and Condition = EXACT.
-    4. Tap [FIRST SCAN]. Wait a moment for the progress bar to hit 100%.
+    4. Tap [FIRST SCAN] and wait for the progress bar to reach 100%.
     5. Close libROM, spend or earn Gold in-game (example: now 135 Gold).
     6. Reopen libROM, set Value = 135, and tap [NEXT SCAN].
-    7. Repeat once more if needed until only 1 to 10 matches remain!
+    7. Repeat once more if needed until only 1 to 10 matches remain.
     8. Highlight a match in the results list:
-       - Press [X] (EDIT/POKE) to change it to 9999 and see if Gold updates!
-       - Wrong address? Tap [UNDO PK] to instantly restore the original value!
+       - Press [X] (EDIT/POKE) to change it to 9999 and check in-game.
+       - Wrong address? Tap [UNDO PK] to restore the original value instantly.
        - Right address? Press [TRI] (FREEZE) to test locking it, or press
          [SQUARE] (+CODEX) to save it straight into I. CODEX!
+    9. Tap [RESET] anytime to clear all hits, passes, target value (0), range,
+       and text string completely.
 
   TUTORIAL B -- FINDING AN UNKNOWN BAR (HEALTH / STAMINA WITH NO NUMBERS):
-    1. Set Condition = UNKNOWN, Data Type = FLOAT (or U32), and tap [FIRST SCAN].
+    1. Set Condition = UNKNOWN, Data Type = FLOAT (or U32), tap [FIRST SCAN].
     2. Close libROM and lose some health/stamina in-game.
     3. Reopen libROM, switch Condition to DEC (-), and tap [NEXT SCAN].
     4. Heal/recover in-game -> switch Condition to INC (+), tap [NEXT SCAN].
-    5. Stand still without changing health -> Condition = UNCHANGED -> [NEXT SCAN].
-    6. Narrow down to a handful of hits and test-poke with [X]!
-    TIP: Made a mistake on a scan pass? Tap [UNDO SCAN] to roll back 1 pass!
+    5. Stand still without changing health -> UNCHANGED -> [NEXT SCAN].
+    6. Narrow down to a handful of hits and test-poke with [X].
+    TIP: Made a mistake on a pass? Tap [UNDO SCAN] to roll back 1 scan pass!
 
   TUTORIAL C -- PAUSE, +1 FRAME & SLOW-MO:
     - Tap [PAUSE] to freeze the game completely while scanning fast timers.
-    - While paused, tap [+1 FRAME] to advance the game exactly 1 single frame!
+      (libROM menus, HUDs, and ROM-BOT stay smooth and responsive while paused!)
+    - While paused, tap [+1 FRAME] to advance the game exactly 1 single frame.
     - While unpaused, tap [SPD:100%] to cycle 100% -> 50% -> 25% Slow-Mo.
 
   TUTORIAL D -- FINDING PERMANENT POINTERS (AUTO-PTR & 2-PASS PTR):
-    If a cheat works today but stops working after loading a new level or
-    rebooting the game, the value lives on the dynamic Heap and needs a Pointer:
+    If a cheat stops working after a loading screen or reboot, the value lives
+    on the dynamic Heap and needs a Pointer:
     - Method 1 (Instant Auto-Pointer): Highlight your hit in II. SEARCH and
-      press [SELECT] (+AUTO-PTR). libROM runs a deep multi-level reverse &
-      forward pointer sweep and ranks the strongest SEG1-anchored chains.
-      Tap [X] to add #1 to Codex, then arm [TRI: LIVE VERIFY] and play through
-      a loading screen -- libROM scores every candidate live so you can keep
-      the one with 100% uptime!
+      press [SELECT] (+AUTO-PTR). libROM sweeps multi-level pointers on Core 2
+      and ranks the strongest SEG1-anchored chains. Tap [X] to add #1 to Codex,
+      arm [TRI: LIVE VERIFY], and walk through a loading screen to score it live.
     - Method 2 (2-Pass Cross-Reboot Pointer): Highlight your hit -> tap
-      [PTR PASS1] (saves candidate chains to disk). Reboot the game, find your
-      new address in II. SEARCH, highlight it -> tap [PTR P2] to intersect both
-      sessions and keep only rock-solid permanent chains!
+      [PTR PASS1]. Reboot the game, find the new address, highlight it -> tap
+      [PTR P2] to keep only rock-solid permanent chains.
 
   TUTORIAL E -- 3-STEP 3D XYZ COORDINATE FINDER:
     1. Tap [XYZ:1] -> scans for valid 3-float XYZ clusters in RAM.
-    2. Walk a few steps in-game -> reopen -> tap [XYZ:2] (keeps clusters that
-       moved cleanly).
-    3. Stand completely still -> reopen -> tap [XYZ:3] (locks onto the stable
-       player XYZ cluster and links it directly to your XYZ HUD Pill!).
+    2. Walk a few steps in-game -> reopen -> tap [XYZ:2].
+    3. Stand still -> reopen -> tap [XYZ:3] to lock onto your player XYZ and
+       link it directly to the XYZ HUD Pill.
 
 
 ================================================================================
-  6. TAB III: III. ANALYZER -- REAL-TIME MEMORY DISCOVERY LAB
+  6. TAB III: III. ANALYZER -- CORE-2 LAB & UPGRADED MODULE READER
 ================================================================================
 
-III. ANALYZER watches memory live in three specialized views:
+III. ANALYZER starts in STANDBY (0% CPU) so opening libROM or flipping past the
+tab never slows down your game. Activating [LIVE C2], [HOTSPOT], [FROM HEX],
+[BTN-SYNC], or [BG REC] runs differential 64 KB polling off-thread on Core 2
+while skipping all protected 3rd-party plugins.
 
-  1. LIVE RADAR (Action-Gated Kick Detector):
-     - Choose which memory region to watch using the 1-tap region pills:
-       [HEAP] [SEG1] [SEG0] [ALL].
-     - Automatically filters out 60Hz noisy background timers by requiring an
-       address to stay steady first, then flagging sudden gameplay mutations
-       ("Kicks") when you jump, attack, spend an item, or take damage!
-     - Supports Core-2 background scanning so the game stays smooth while
-       Analyzer tracks changes.
+  1. LIVE RADAR (Color-Coded Behavior Fingerprinting + Module Tags + BTN-SYNC):
+     - Choose a memory region with 1 tap: [HEAP] [SEG1] [SEG0] [ALL].
+     - Automatically tags values by behavior (HP/STAT, AMMO, XYZ, COOLDOWN,
+       FLAG, PTR) AND displays color-coded Module Source Tags on every hit.
+     - [BTN-SYNC]: Bind any Vita button (X/O/SQ/TRI/L/R/ANY) to highlight ONLY
+       addresses that mutate right when you press that button.
+     - [+HUD N/6 / -HUD #N]: Pin up to 6 live addresses onto the draggable
+       Gameplay Analyzer Telemetry HUD.
 
   2. STRUCT INSPECTOR:
      - Shows a clean offset table (+0x00 .. +0xFC) around any address from
        Radar, Hex View, or Codex.
-     - Color-codes values that increased (Green) or decreased (Coral) and tags
-       pointers, floats, zeros, and active counters.
      - Press [X] on any pointer row to drill deeper into its child struct, and
-       press [O] to climb right back up to the parent struct!
-     - One-tap buttons to Freeze, add to Codex, jump to Hex, run Auto-PTR, or
-       send to Scope.
+       press [O] to climb back up.
 
-  3. LIVE SCOPE (Real-Time Waveform Graph):
-     - Plots pinned addresses as live moving sparklines so you can visually see
-       how values behave (e.g., smooth sine waves, draining stamina bars, speed
-       spikes, or player X/Y/Z motion).
+  3. LIVE SCOPE (4-Channel Waveform Oscilloscope):
+     - Plots up to 4 pinned addresses side-by-side with live moving sparklines,
+       min/max bounds, and instant Freeze/Struct/Hex/+Codex shortcuts.
 
-  BONUS INSPECTORS IN ANALYZER:
-     - [MEM MAP] : Lists all kernel-mapped RX/RW memory blocks with sizes.
-     - [MODULES] : Lists all loaded user .suprx modules and their SEG0/SEG1
-                   base addresses (tap any module to jump straight into IV. HEX).
+  4. UPGRADED MODULE READER ([MODS]):
+     - Displays up to 48 loaded modules with clean real filenames (eboot.bin,
+       .suprx, .skprx) and module names.
+     - Organized strictly TOP-TO-BOTTOM:
+         * MAIN / GAME modules at the TOP (unlocked for Hex & Analyzer).
+         * VITA SYS libraries in the middle.
+         * 3RD-PARTY PLUGINS at the BOTTOM -- greyed out & hard-locked so you
+           can never accidentally edit a plugin and crash your Vita.
+     - Shows exact SEG0 & SEG1 sizes, live value previews, and lets you press
+       [TRIANGLE] to aim III. ANALYZER directly at any unlocked game module.
+
+  5. KERNEL MEMORY MAP ([MAP]):
+     - Lists kernel-mapped RX/RW memory blocks with base, end, and KB size.
 
 
 ================================================================================
-  7. TAB IV: IV. HEX VIEW -- RAW MEMORY & ARMv7 WORKBENCH
+  7. TAB IV: IV. HEX VIEW -- FULL-HEIGHT MEMORY & ARMv7 WORKBENCH
 ================================================================================
 
-IV. HEX VIEW gives you full direct read/write access to any mapped address.
+IV. HEX VIEW gives you direct read/write access to game RAM while automatically
+skipping and locking out protected 3rd-party plugins.
 
-  KEY FEATURES:
-    - Color-Coded Bytes: Pointers, printable ASCII text, zeros, and live
-      changing bytes (when Hex Live Flash is ON) are color-coded for fast reading.
-    - Fullscreen Toggle ([SELECT]): Switches between 8 bytes/row (with side
-      decoder) and wide 16 bytes/row view.
-    - Smooth 4-Tier Stick Scrolling: Push the scroll stick slightly for 1-row
-      precision, or all the way for blazing-fast 16x scanning!
-    - Live Multi-Type Decoder: Translates the highlighted word into U8, U16,
-      U32, S32, Float, 4-char ASCII, and decoded ARMv7 assembly!
-    - Bookmarks (M1..M4) & Back History: Jump across pointers freely and pop
-      back through your jump history, or pin 4 favorite addresses per game.
-    - Direct Byte / Word / ASCII Edit & Freeze: Edit hex bytes, type 8-byte
-      ASCII strings directly into RAM, or freeze any address on the spot.
-    - Struct Siblings Drawer: Inspect & auto-classify neighboring fields around
-      any address (tags VTBL*, PTR*, FLAGS, XYZ!, TIMER, CNTR!, ASCII, CONST).
-    - ARM Workbench (SEG0 Code Patching): Safely test ARMv7 code patches (like
-      NOPing an ammo decrement instruction) and revert individual or all patches
-      cleanly in one tap!
-    - AoB Wildcard Signature Scanner: Toggle exact vs. [??] wildcard bytes across
-      an 8-byte code pattern and scan SEG0 to find update-resilient hooks.
+  KEY FEATURES (UPGRADED IN v1.0.2):
+    - Dynamic Full-Height Rows (8 to 16 Rows): Automatically fills the entire
+      Hex workspace height cleanly across all layouts and text sizes with zero
+      wasted black space.
+    - Color-Coded Module Source Pill Tag: The bottom ARMv7 opcode strip AND the
+      right-hand DECODE drawer show a crisp color-coded pill badge (EBOOT S1,
+      EBOOT S0, SUPRX S1, SYS S0, HEAP, RAM) right next to the highlighted
+      address's module name and decoded ARMv7 instruction!
+    - Local Forward Pattern Find ([FIND HEX] / [FIND TXT] / [NEXT >>]):
+      Search forward up to 4 MB directly inside IV. HEX VIEW for a 4-byte hex
+      word or ASCII string without wiping your II. SEARCH results.
+    - [*FOLLOW] Pointer Breadcrumbs & 1-Tap [+PTR CHT] Export:
+      Highlight any game pointer in Hex View and tap [*FOLLOW] to follow it
+      (up to 4 levels deep, recording exact offsets as you navigate; Back
+      unwinds cleanly). Once you reach your target stat, tap [+PTR CHT] to
+      export the verified multi-level pointer chain straight into I. CODEX!
+    - Focused Search -> Hex Spotlight: Jumping from II. SEARCH lights up ONLY
+      your selected address in electric magenta-cyan (clears on tab switch).
+    - Full/Split Toggle ([SELECT]): Cleanly switches between 8 bytes/row (with
+      right-side DECODE / 32-BITS / REGS drawer) and wide 16 bytes/row view.
+    - Smooth 4-Tier Stick Scrolling, Live Multi-Type Decoder (U8/U16/S32/Float/
+      ARMv7), Bookmarks (M1..M4), Direct Byte/Word/ASCII Edit & Freeze, Struct
+      Siblings Classifier, ARM Workbench (reversible SEG0 code patches), and
+      AoB Wildcard Signature Scanner.
 
 
 ================================================================================
@@ -298,131 +343,274 @@ IV. HEX VIEW gives you full direct read/write access to any mapped address.
 Never guess what a Vita memory term or ARM instruction means!
   - Structured chapters covering Vita memory architecture, endianness, pointer
     chains, raw $CODE syntax, float encoding, and safe reverse-engineering.
-  - Highlighted key terms so important concepts jump off the page.
   - Built-in ARMv7 instruction reference and branch offset calculator right
     inside your Vita.
 
 
 ================================================================================
-  9. TAB VI: VI. SETTINGS -- CUSTOMIZATION, CONTROLS & SAFETY
+  9. TAB VI: VI. SETTINGS -- ORGANIZED CATEGORIES, 100 FX & CUSTOMIZATION
 ================================================================================
+
+Settings are cleanly organized into clear, logical categories with smooth
+Left & Right thumbstick scrolling:
 
   TOP QUICK-ACTION BAR:
     1. [1. SAVE .ROMDB]  : Saves ALL cheats + ALL UI/theme/layout/font settings
                            for the current game to ux0:data/libROM/db/<TID>.romdb.
-    2. [2. DUMP RAM]     : Saves a 256 KB SEG1 snapshot to ux0:data/libROM/dumps/
-                           for offline inspection in Sanctuary's 3D RAM Orrery.
-                           (Hidden in Lite Mode.)
+    2. [2. DUMP RAM]     : Saves a 256 KB SEG1 snapshot to ux0:data/libROM/dumps/.
     3. [3. SCREENSHOT]   : Takes a crisp, VBlank-synced 960x544 BMP screenshot.
-    4. [4. APPLY GLOBAL] : Manually copies your saved global.cfg UI setup into
-                           the current game (press 1. SAVE .ROMDB to keep it).
-    5. [5. PREVIEW FX]   : Opens full-screen Theme Studio! Cycle Themes (UP/DN),
-                           Backdrops (L/R), Layouts (TRI), Palettes (SQ), and
-                           trigger interactive pulses (X) with zero menu clutter!
+    4. [4. APPLY GLOBAL] : Manually copies your global.cfg look into this game.
+    5. [5. PREVIEW FX]   : Full-screen Theme Studio! Cycle Themes (UP/DN),
+                           Backdrops (L/R), Layouts (TRI), Rain Palettes (SQ),
+                           and trigger interactive pulses (X) live!
 
-  SECTION I -- UI LAYOUTS, THEMES, BACKDROPS & FONTS:
-    - LIBROM LITE MODE (ON/OFF)         : 1-tap toggle between Lite & Full Mode.
-    - 15 Switchable UI Layouts          : Completely reshapes navigation chrome
-                                          and layout geometry (not just colors!).
-    - 50 Categorized Color Themes       : Organized A->Z by color family.
-    - 64 Animated & [IN] Backdrops      : Classic A->Z + Interactive [IN] A->Z
-                                          (plus NONE for pure maximum FPS).
-    - 25 Rain & Wave Accent Palettes    : Customizes Matrix/Wave/Neon accents.
-    - 50 Eye-Friendly Pixel Fonts       : Crisp readable styles tuned for Vita.
-    - Body Text Color, Density (Compact/Balanced/Spacious), Fullscreen Expand,
-      and Hex Live Flash toggle.
+  SECTION I -- APPEARANCE: LITE MODE, 16 LAYOUTS, 100 FX, 50 THEMES & OLED TEXT:
+    - LIBROM LITE MODE (ON/OFF)         : Right at the top for 1-tap switching!
+    - 16 Switchable UI Layouts          : Includes Layout #16 AURA DOCK BAR --
+      a sleek matte bottom dock bar that sits quietly inactive over gameplay
+      until you press your Open Trigger, lighting up the bottom tabs without
+      blocking your game until you press Cross or tap a tab.
+    - 3 UI Interface Modes              : Classic Table, Big-Card Console, and
+      Focus Split-Reader (works alongside all 16 Layouts!).
+    - 3 Workspace Modes                 : Signature, Wide Focus (+Space), and
+      Fullscreen across ALL 16 UI Layouts.
+    - 6 UI Text Sizes                   : Default (8x8), Normal Compact, Medium
+      Crisp, Medium Clear, Large Readable, and OLED CRISP (razor-sharp native
+      1:1 text made for the Vita OLED with zero pixel stretching).
+    - Custom UI Highlight (7 Modes)     : Theme Sync (Auto), Cyber Blue Glow,
+      Emerald Pulse, Solar Gold Glow, Neon Prism Wave, Crimson Aura, Ice Cyan.
+    - 50 Color Themes, 100 Animated & Interactive [IN] Backdrops (+ NONE),
+      30 Rain & Wave Accent Palettes (PRISM RAINBOW at #22), 50 Font Styles,
+      Isolated UI Body Text Color, and Layout Density.
 
-  SECTION II -- HUD PILLS & XYZ COORDINATES:
-    - 6 HUD Pill Style Presets: Theme Sync, Cyber Neon, Stealth Glass, Royal
-      Gold, Thermal Aura, or Custom Hues (unlocks 4 custom hue sliders!).
-    - Top-Right Telemetry Pill (Clock, FPS, Temp, Battery) or Minimal FPS-Only.
-    - Optional XYZ Coordinate Pill with axis color-coding & text FX.
+  SECTION II -- UNIFIED HUD PILLS & TELEMETRY HUDS:
+    - All Pill HUD settings (Preset, Border FX, Text Style, Battery Style,
+      Glass Opacity, Brightness) apply across EVERY gameplay pill AND both
+      Telemetry HUDs (Analyzer HUD + Mini-Search HUD).
+    - Select HUD PILL STYLE PRESET = CUSTOM HUES to unlock all 4 custom hue
+      sliders! (Custom Battery Hue also unlocks when Battery Style = SOLID.)
+    - Minimal FPS Pill, Top-Right Telemetry Pill, Analyzer Telemetry HUD,
+      Mini-Search Telemetry HUD, and XYZ Coordinate Pill.
+    - Automatic Collision Protection prevents HUDs, pills, ROM-BOT, and Aura
+      Dock Bar from overlapping or soft-locking each other!
 
-  SECTION III -- MANUAL HARDWARE OVERCLOCKING (Full Mode Only):
-    - STRICT STOCK-ON-BOOT POLICY: libROM NEVER overclocks any game on boot.
-    - Clocks ONLY change if you manually select a profile (ECO / STOCK / MAX)
-      or adjust CPU (266/333/444), GPU (111/166/222), BUS (111/166/222), or
-      XBAR (111/166) during your session.
-    - Automatic 45.0C Thermal Guard resets clocks back to safe stock if the
-      battery temperature climbs too high.
+  SECTION III -- TAB SETTINGS (SEARCH, HEX & TOOLS):
+    - Search Result Module Tags (ON/OFF)
+    - Hex Live Flash (ON/OFF)
+    - RAM Time-Machine (ON/OFF)
+    - DUMP RAM Confirmation Popup (ON/OFF)
 
-  SECTION IV -- CONTROLS, CURSOR MODE, ROM-BOT AI & SAFETY:
-    - ROM-BOT Virtual AI Assistant: Enable/disable your floating AI companion!
-      Grab and drag ROM-BOT anywhere on screen with touch or Cursor Mode, tap
-      [MODE] to switch focus (AUTO-AI, FREE MIND, VITA ARCH, CHEAT CRAFT,
-      LIBROM PRO), or tap [MINI] to collapse him into a compact buddy icon.
-    - Cursor Mode (Analog Pointer): Move a customizable cursor with Left or
-      Right Stick and click with [X] -- while the OTHER stick continues to
-      scroll every list and Hex View at full speed!
-      * 6 Designs (Classic Arrow, Console Ring, Tactical Cross, Grimoire
-        Diamond, Cyber Brackets, Pixel Hand), 3 Sizes, 4 Speeds, 7 Colors.
-    - Open Triggers #1 & #2: Customize how you open libROM (L+R+START, Front
-      Corner Hold, Double-Tap, Triple-Tap, or Rear 2-Finger Touch).
-    - Watchdog Crash Guard: Monitors cheat writes and automatically disarms any
-      entry that tries to hit invalid memory.
-    - Kill Switch: Cleanly shuts down and unloads libROM for the current session.
+  SECTION IV -- CONTROLS, CURSOR MODE & SAFETY:
+    - Cursor Mode (Analog Pointer): 7 Designs including Pixel Hand and the new
+      3D Animated Spinning Astral Relic Orb, 3 Sizes, 4 Speeds, 7 Colors,
+      Left or Right Stick (zero stick drift, native 60 FPS!).
+    - Open Triggers #1 & #2, Touch Input, Watchdog Crash Guard & Kill Switch.
 
   SECTION V -- PROFILES, GLOBAL SYNC & UTILITIES:
-    - SAVE THIS GAME'S UI -> GLOBAL.CFG : Saves your current look as your master
-      template (never auto-overwrites other games unless you manually apply it!).
-    - APPLY GLOBAL.CFG -> THIS GAME     : Pulls your master template into this game.
-    - MULTI-FORMAT MINI CONVERTER       : Instant Decimal/Hex/Float/Binary tool.
+    - Save/Apply global.cfg manually (your per-game tweaks never auto-overwrite
+      other games or .romdb until you choose to save!).
+    - Multi-Format Mini Converter (Decimal / Hex / Float / Binary).
+
+  SECTION VI -- ROM-BOT (TEST FEATURE):
+    - Enable/disable your floating libROM Assistant, switch between 5 custom
+      avatars (Cyber Robo, Pixel Dino, Orbital Ghost, Vita Pocket, Astral Owl),
+      and toggle Live Gameplay Screen mode.
+
+  SECTION VII -- MANUAL HARDWARE OVERCLOCKING (Full Mode Only):
+    - STRICT STOCK-ON-BOOT POLICY: libROM NEVER overclocks any game on boot.
+    - Clocks only change if you manually adjust them in-session (protected by
+      an automatic 45.0C thermal guard).
 
 
 ================================================================================
-  10. libROM SANCTUARY VPK (OFFLINE COMPANION APP -- LROM00001)
+  10. LIVE GAMEPLAY TELEMETRY HUDS & FLOATING ROM-BOT ASSISTANT
 ================================================================================
 
-Launch "libROM Sanctuary Manager" from your Vita LiveArea to manage everything
-offline with full D-Pad, Left Stick, Right Stick, and Touch navigation:
+All live gameplay HUDs and ROM-BOT feature Touch Drag-and-Drop, full UI Text
+Size & Pill Style inheritance, Non-Overlap Collision Protection, AND a Touch
+Shield so dragging or tapping them never triggers accidental inputs in your game!
 
-  TAB I.   DATABASES (.ROMDB & .PSV WORKSHOP)
-    - Automatically scans ux0:data/libROM/db/ AND legacy .psv databases in
-      ux0:data/libROM/db/, ux0:data/libROM/psv/, and ux0:vitacheat/db/.
-    - Toggle cheats, pin HUD tags, clone entries, delete cheats, export clean
-      readable .txt cheat sheets, or convert .PSV -> .ROMDB one-by-one or in
-      one batch ([CONVERT ALL .PSV -> .ROMDB])!
+  1. ANALYZER GAMEPLAY TELEMETRY HUD:
+     - Watches up to 6 numbered addresses (#1..#6) live during gameplay, flashes
+       green/red on changes and magenta [SYNCxN] on bound BTN-SYNC kicks, and
+       records hits straight back into III. ANALYZER Radar.
+     - Touch & hold anywhere on the panel to drag; tap [X] per row to unpin or
+       [CLR] to clear all slots.
 
-  TAB II.  SCREENSHOTS (NATIVE 960x544 GALLERY)
-    - Browse all in-game BMP screenshots with crisp 2x2 box-filtered previews,
-      tap [X / FULLSCREEN] for native pixel-perfect 1:1 960x544 viewing, or
-      delete unwanted captures with [SQUARE].
+  2. MINI-SEARCH GAMEPLAY TELEMETRY HUD:
+     - Starts as a compact draggable pill; expand with a tap or [L+R+SELECT]
+       without auto-pausing your game.
+     - Explicit [||PAUSE / > PLAY] toggle (D-pad scrolling activates only while
+       paused; value steppers lock cleanly on non-value conditions).
+     - Touch & drag anywhere on the box (minimized or expanded) to move it.
+     - Live top-hit preview when narrowed down + full [RESET] button.
 
-  TAB III. RAM DUMPS (2D HEX, DUAL-DUMP DIFF & 3D RAM ORRERY)
-    - Inspect saved RAM dumps offline in a color-coded 2D Hex + ASCII editor,
-      edit bytes and save back, jump to pointers/strings, or mark a second dump
-      as [DIFF B] (SELECT) to highlight every changed byte in magenta!
-    - Tap [3D ORRERY] to visualize game RAM as interactive 3D rising pillars!
-      Rotate around memory, inspect pillar types, jump straight from any 3D
-      pillar to its exact 2D Hex offset, and keep ROM-BOT overlaid for guidance.
-    - Press [O] anytime to return safely to the Dump List, or delete old dumps
-      safely with 2-step confirmation ([DEL DMP]).
-
-  TAB IV.  BACKUPS (ARCHIVE VAULT)
-    - One-tap backup of ALL .romdb databases + global.cfg into
-      ux0:data/libROM/backups/, restore single or all backups anytime, and view
-      total ux0:data/libROM storage usage.
-
-  TAB V.   SETTINGS (GLOBAL MASTER PROFILE)
-    - Configure your Global UI Layout, Theme, Font, Backdrop FX, Rain Palette,
-      Density, ROM-BOT AI, Cursor Mode, Watchdog, and libROM Lite Mode offline.
-      All changes save straight to ux0:data/libROM/global.cfg!
+  3. ROM-BOT (libROM ASSISTANT):
+     - Smooth wall-clock response timing (never speeds up on 60 FPS games!).
+     - Clean header with [MUTE] toggle and enlarged [X] close button, plus
+       bottom [THINK], [ASK ?], [M:MODE], and [MINI] buttons.
+     - Hunt Wizard live cheat verification and plain-English explanations of
+       Vita memory & libROM tools.
+     - Draggable both inside libROM and over live gameplay (hold header, avatar,
+       or speech panel to drag; quick-tap any button directly without accidental
+       drags!).
+     - Minimizing ROM-BOT hides its box completely so only the floating avatar
+       remains with a glowing silhouette-hugging aura -- and it can still show
+       compact floating speech bubbles outside the box while minimized!
 
 
 ================================================================================
-  11. CONTROLS REFERENCE & HOTKEYS
+  11. BACKDROP FX & RAIN/WAVE ACCENT PALETTE COMPATIBILITY GUIDE (ALL 100 FX)
+================================================================================
+
+libROM v1.0.2 includes 100 zero-lag 60 FPS Backdrop FX themes (+ NONE):
+  - 48 Classic Ambient Backdrops (Slots 01..48, strictly A -> Z)
+  - 52 Interactive Worlds [IN]   (Slots 49..100, strictly A -> Z)
+    * All [IN] themes follow the unified L/R tab-switch interaction standard
+      (press L/R to switch tabs, or press X in Settings -> PREVIEW FX).
+    * Every single FX theme runs 100% pure write-only at 60 FPS with zero
+      tab-switch lag.
+
+  WHICH FX THEMES USE THE 30 RAIN & WAVE ACCENT PALETTES? (37 THEMES TOTAL)
+  Changing "Rain & Wave Accent Palette" in Settings (30 palettes A -> Z, with
+  PRISM RAINBOW at #22) directly recolors these 37 backdrops:
+
+    CLASSIC AMBIENT BACKDROPS (8):
+      - Binary Stream                  - Katakana Rain
+      - Circuit Traces                 - Liquid Metal*
+      - Digital Rain                   - Neon Groove Orb
+      - Hexadecimal Rain               - Raindrop Storm
+
+    INTERACTIVE WORLDS [IN] (29):
+      - 4D Tesseract Hypercube [IN]    - Lava Lamp Glow [IN]
+      - Accretion Disk [IN]            - Lissajous Scope [IN]
+      - Astral Singularity [IN]        - Magnetic Dipole Flux [IN]
+      - Aurora Solar Wind [IN]         - Meteor Shower [IN]
+      - Cosmic Torus 3D [IN]           - Neon Spectrum [IN]
+      - Cyber Mode7 Highway [IN]       - Neural Synapse Core [IN]
+      - DNA Double Helix [IN]          - Northern Fjords [IN]
+      - Etheric Ribbon [IN]            - Outrun Palm Drive [IN]
+      - Game of Life Grid [IN]         - Pendulum Wave Illusion [IN]
+      - Geodesic Sphere 3D [IN]        - Plasma XMB Wave [IN]*
+      - Hex Corridor 3D [IN]           - Silicon Die [IN]
+      - Hex Thunderstorm [IN]          - Sonic Equalizer [IN]
+      - Hex Waves [IN]                 - Synthwave Prism Pyramid [IN]
+      - Hyperdrive Jump [IN]           - Vital ECG Monitor [IN]
+      - Katakana Drift 3D [IN]
+
+  WHICH FX THEMES ADAPT TO YOUR ACTIVE COLOR THEME (50 THEMES)? (9 THEMES)
+  These 9 backdrops pull accent colors from your chosen Color Theme
+  (*Liquid Metal and Plasma XMB Wave [IN] blend BOTH your Color Theme AND
+  your Rain & Wave Accent Palette!):
+      - Cyber Horizon                  - Pulsing Rune Grid
+      - Cybernetic Neural Web          - Twinkling Starfield
+      - Holo Scanlines                 - Warp Tunnel
+      - Liquid Metal*                  - Plasma XMB Wave [IN]*
+      - Neon Waveform
+
+  CURATED SCENIC & HOMAGE BACKDROPS (56 THEMES):
+  All remaining scenic & tribute worlds -- such as Sky Citadel [IN],
+  Dive to the Heart [IN], Lifestream [IN], Moonlit Symphony Keep [IN], Sacred
+  Grove Pedestal [IN], Journey's End [IN], Forbidden Light [IN], Hyperbolic
+  Time Chamber, Floating Sky Islands, Starlight Ferris Wheel, Cherry Shrine
+  [IN], Mesozoic Valley [IN], Midnight Train [IN], Mirror Salt Flats [IN], etc.
+  -- use their own handcrafted art palettes so their iconic scenes always look
+  authentic regardless of your UI color theme!
+
+
+================================================================================
+  12. APPS, VPKS & PLUGINS libROM SKIPS OR PROTECTS (SAFETY & COMPATIBILITY)
+================================================================================
+
+To keep your PS Vita rock-solid, libROM enforces TWO strict safety layers:
+
+  A. APPS, VPKS & SYSTEM PROCESSES libROM DOES NOT ACTIVATE OVER:
+     librom_ui.suprx checks the running app at startup and immediately unloads
+     cleanly (zero RAM used, zero hooks installed) inside:
+       * Vita OS & System Apps:
+           - LiveArea / Home Screen (SceShell), Settings, Trophies, Web Browser,
+             Photos, Music, Video, PSN Store, Content Manager, and all Sony
+             system apps & background daemons (NPX*, Sce*, SCE*, plus any
+             headless background service that does not render a game screen).
+       * Utility, Homebrew Manager & Emulator VPKs:
+           - libROM Sanctuary Manager (LROM* / LIBR*)
+           - VitaShell (VITAS*) & molecularShell (MLCL*)
+           - Adrenaline (PSPEMUCFW / ADRN* -- PSP/PS1 ePSP; use CWCheat in PSP!)
+           - PKGi (PKGI*)
+           - VitaDB Downloader (VITADB000 / VDB1*)
+           - Better Homebrew Browser (BHBB*), Vita Homebrew Browser (VHBB*),
+             & EasyVPK (EASYV*)
+           - AutoPlugin / AutoPlugin II (AUTO*)
+           - Vita Save Manager (SAVM*) & VitaBackup (VBACK*)
+           - PSVshell App (PSVS*), Custom Themes Manager (CTMA*), BatteryFixer
+             (BATTF*) & ShaRKF00D / SharkBR33D (SHARK*)
+           - System / Firmware Utility Apps: iTLS-Enso (ITLS*), Enso (ENSO*),
+             Modoru (MODR*), VitaDeploy (VS00* / VDEP*), and Shell tools (SHLL*).
+     Note: libROM DOES activate over retail PS Vita games AND native PS Vita
+     homebrew games & ports (including native Vita ports like MvC2, Resident
+     Evil Code: Veronica, Street Fighter III, Dissidia 012 native port, etc.).
+
+  B. 3RD-PARTY PLUGINS PROTECTED FROM MEMORY SCANNING & EDITING:
+     Inside games, libROM automatically detects any plugin loaded from
+     ur0:tai/, ux0:tai/, or uma0:tai/ -- plus 36 known plugin signatures -- and
+     locks them out of Search results, Analyzer hits, and Hex View editing so
+     you can never accidentally corrupt a plugin and crash your Vita:
+       * Overclock & Performance: PSVshell, Lolita (Lolita444/Lolita500),
+         OClock, Amphetamin, CapUnlocker, NoPowerLimits, LowMem.
+       * Graphics & Display: VitaGrafix, Sharpscale, PNGShot, udcd_uvc,
+         ShellBat, NoSleep, MiniVitaTV.
+       * Controls & Storage: reVita, AnalogsEnhancer, ds3vita, ds4vita,
+         StorageMgr, YAMT, ioPlus, fd_fix.
+       * Core CFW & Compatibility: libROM itself, taiHEN, HENkaku, NoNpDrm,
+         rePatch, kuBridge, 0syscall6, reF00D, iTLS, FAGDec, Adrenaline.
+       * Other Cheat Plugins (DO NOT run simultaneously with libROM!):
+         VitaCheat (vitacheat.skprx / vitacheat.suprx / z06 / z05), rinCheat,
+         and CWCheat. Use Sanctuary's Safe Conflict Disabler to disable them
+         before running libROM!
+
+
+================================================================================
+  13. libROM SANCTUARY VPK (OFFLINE COMPANION & INSTALLER -- LROM00001)
+================================================================================
+
+Launch "libROM Sanctuary Manager" from LiveArea (D-Pad, Left/Right Stick, Touch):
+
+  - BOOT VERIFICATION & INSTALLER GATE: Runs a 6-point health check on launch
+    (verifies bundled v1.0.2 plugins byte-for-byte, checks ux0:data/libROM/
+    folders, validates ur0:tai/config.txt safely without double-writing, warns
+    on duplicate ux0:tai/ overrides, and flags conflicting cheat plugins with
+    2-tap safe "#" commenting), plus a built-in read-only [R] VIEW CFG viewer,
+    automatic config.txt.librom.bak backups, 2-tap restore, and 2-tap Cold
+    Reboot. Auto-skips once all 6 checks are green!
+  - FULL PLAYSTATION BUTTON ICONS & CLEAN BOX BOUNDS: Uses crisp rounded
+    Cross, Circle, Square, and Triangle icons across the Boot Gate, all 5 tabs,
+    and the 3D RAM Orrery / DIVE Editor at all 6 UI text sizes.
+  - TAB I.   DATABASES: Manage .romdb/.txt/.psv files, toggle/pin/clone/delete,
+             export readable .txt cheat sheets, or batch-convert .PSV -> .ROMDB.
+  - TAB II.  SCREENSHOTS: Browse & view native 960x544 BMP screenshots.
+  - TAB III. RAM DUMPS: 2D Hex editor, Dual-Dump Diff, and 3D RAM Orrery!
+  - TAB IV.  BACKUPS: 1-tap vault backup & restore of all .romdb & global.cfg.
+  - TAB V.   SETTINGS: Plugin Install/Uninstall/Restore/Reboot tools, System
+             Verification Gate, and Global Master Profile (16 Layouts, 50
+             Themes, 100 FX + NONE, 30 Rain Palettes, 50 Fonts, 6 UI Text Sizes,
+             ROM-BOT, Cursor Mode, and Lite Mode).
+
+
+================================================================================
+  14. CONTROLS REFERENCE & HOTKEYS
 ================================================================================
 
   IN-GAME OVERLAY:
     L + R + START        : Open / Close libROM Overlay (default Trigger #1)
+    L + R + SELECT       : Expand / Minimize Gameplay Mini-Search HUD
     START + SELECT       : Capture Crisp Native 960x544 BMP Screenshot
-    L / R                : Switch Tabs (or Zones inside Cheat Editor)
+    L / R                : Switch Tabs (hover-highlights in Aura Dock Bar!)
     D-PAD / FREE STICK   : Navigate Lists & Adjust Settings
-    CROSS (X)            : Toggle / Confirm / Cursor Click
+    CROSS (X)            : Toggle / Confirm / Cursor Click / Open Tab
     SQUARE               : Edit Cheat / Add Hit to Codex / Save in Settings
-    TRIANGLE             : Pin HUD / Test-Freeze Hit / Toggle DEC-HEX / Dump RAM
+    TRIANGLE             : Pin HUD / Test-Freeze Hit / Aim Analyzer (Modules)
     CIRCLE (O)           : Back / Cancel (Hold O in Codex to Safe-Delete)
-    SELECT               : Codex Options / Hex Fullscreen / Preview FX (Settings)
+    SELECT               : Codex Options / Hex Fullscreen / Preview FX
 
   SANCTUARY VPK:
     L / R                : Switch Sanctuary Tabs (I .. V)
@@ -431,39 +619,57 @@ offline with full D-Pad, Left Stick, Right Stick, and Touch navigation:
 
 
 ================================================================================
-  12. SAFETY SYSTEMS, FILE PATHS & TROUBLESHOOTING FAQ
+  15. FILE PATHS, SLEEP/RESUME PROTECTION & TROUBLESHOOTING FAQ
 ================================================================================
 
-  DATA FOLDERS (Created Automatically on ux0:):
+  DATA FOLDERS (Created Automatically by Sanctuary on ux0:):
     ux0:data/libROM/db/          -> Per-game .romdb & .psv cheat files
     ux0:data/libROM/screenshots/ -> Native 960x544 .bmp screenshots
     ux0:data/libROM/dumps/       -> Offline game RAM dumps
     ux0:data/libROM/backups/     -> Vault backups & .txt cheat exports
     ux0:data/libROM/global.cfg   -> Manual Global UI Master Profile
 
+  BUILT-IN SLEEP / RESUME SD2VITA & MEMORY CARD PROTECTION:
+    - If you put your PS Vita to sleep even while libROM or Game Pause is open,
+      libROM automatically releases pause, pauses background Core-2 work, and
+      blocks ux0: disk access briefly during wake-up so SD2Vita / Memory Cards
+      remount cleanly without "Memory Card Removed" errors!
+
   FREQUENTLY ASKED QUESTIONS:
-    Q: Why didn't my theme/font change carry over to another game?
-    A: By design, every game keeps its own independent .romdb settings! To reuse
-       your look in another game, save it once via Section V [SAVE -> GLOBAL.CFG],
-       then tap [4. APPLY GLOBAL] + [1. SAVE .ROMDB] in the other game.
+    Q: I upgraded to v1.0.2 -- why should I cold-reboot my PS Vita?
+    A: librom.skprx is a *KERNEL plugin loaded at boot. Cold-rebooting activates
+       the updated v1.0.2 kernel engine cleanly.
 
-    Q: My Vita went to sleep and woke up -- is libROM still safe?
-    A: Yes! libROM listens to ScePower suspend/resume callbacks and includes a
-       self-healing wake watchdog that cleanly re-arms touch & input on wake.
+    Q: Can I use Lolita500 or PSVshell alongside libROM?
+    A: Yes! libROM leaves your clocks completely untouched on boot and locks
+       3rd-party plugin memory from accidental edits.
 
-    Q: Can I use my existing .psv Vita cheat databases?
+    Q: Does libROM work inside Adrenaline (PSP / PS1 games)?
+    A: No -- Adrenaline runs inside the Vita's PSP emulator environment, so
+       libROM automatically skips Adrenaline to stay out of the way. Use a PSP
+       cheat plugin like CWCheat for PSP/PS1 games.
+
+    Q: Why didn't my theme or font change carry over to another game?
+    A: Every game keeps its own .romdb profile by design. To reuse a look, save
+       it once in VI. SETTINGS -> Section V [SAVE -> GLOBAL.CFG], then tap
+       [4. APPLY GLOBAL] + [1. SAVE .ROMDB] in another game.
+
+    Q: Where are the 4 custom HUD Pill color sliders?
+    A: VI. SETTINGS -> Section II -> set HUD PILL STYLE PRESET to
+       [CUSTOM HUES (4 SLIDERS)]! (Custom Battery Hue also appears whenever
+       Battery Icon Style = SOLID.)
+
+    Q: Can I use my existing .psv cheat databases?
     A: Yes! Drop them in ux0:data/libROM/db/ (or leave them in ux0:vitacheat/db/).
-       libROM reads them automatically, and Sanctuary can convert them to .romdb.
+       libROM reads them directly, and Sanctuary can batch-convert them to .romdb.
 
-    Q: A game froze or crashed after enabling a cheat -- what happened?
-    A: Cheats with wrong/outdated addresses can write to invalid game memory.
-       Keep Watchdog Crash Guard ON in Settings so libROM flags & disarms bad
-       entries, and use Auto-Pointer for dynamic Heap stats.
-
-    Q: How do I know my copy of libROM is genuine and unmodified?
-    A: Only download from the official GitHub Releases page and compare your
-       files against the published SHA256SUMS.txt hashes!
+    Q: I have a 3G OLED Vita (PCH-1100) and see "A problem has occurred with a
+       mobile network feature" after reboot/sleep. Is that libROM?
+    A: No -- libROM makes zero network, 3G, or GPS calls and unloads from all
+       system daemons. That alert comes from VitaOS checking the 3G modem on
+       PCH-1100 models (especially after a PSVSD mod). Turn off Mobile Network
+       under Settings -> Network -> Mobile Network Settings to silence it.
 
 ================================================================================
-  Enjoy libROM v1.0 -- Happy Gaming & Safe Tinkering!
+  Enjoy libROM v1.0.2 -- Happy Gaming & Safe Tinkering!
 ================================================================================
